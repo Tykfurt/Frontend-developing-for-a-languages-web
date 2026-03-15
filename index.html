@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<!--
+  <!DOCTYPE html>
+  Declaración del tipo de documento. Le indica al navegador que este archivo
+  usa HTML5, el estándar moderno de HTML.
+-->
+
+<html lang="es">
+<!--
+  <html>
+  Etiqueta raíz que envuelve todo el contenido de la página.
+  El atributo lang="es" indica que el idioma principal es español,
+  lo cual ayuda a lectores de pantalla y motores de búsqueda.
+-->
+
+<head>
+  <!--
+    <head>
+    Sección de metadatos: no es visible directamente en la página,
+    pero contiene información esencial para el navegador, SEO y estilos.
+  -->
+
+  <meta charset="UTF-8">
+  <!--
+    <meta charset="UTF-8">
+    Define el conjunto de caracteres. UTF-8 soporta tildes, ñ y
+    caracteres especiales de múltiples idiomas.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    <meta name="viewport">
+    Hace que la página sea responsiva (se adapte a móviles y tablets).
+    width=device-width ajusta el ancho al dispositivo,
+    initial-scale=1.0 evita el zoom automático.
+  -->
+
+  <meta name="description" content="LinguaFlow – Comunidad de aprendizaje de idiomas con sesiones en vivo, planes personalizados y una comunidad global.">
+  <!--
+    <meta name="description">
+    Descripción corta de la página para motores de búsqueda (Google, Bing).
+    Aparece como el texto debajo del título en los resultados de búsqueda.
+  -->
+
+  <title>LinguaFlow – Aprende idiomas en comunidad</title>
+  <!--
+    <title>
+    Texto que aparece en la pestaña del navegador y en los
+    resultados de búsqueda como el título principal de la página.
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!--
+    <link rel="stylesheet">
+    Enlaza una hoja de estilos externa (en este caso fuentes de Google Fonts).
+    rel="stylesheet" indica que es una hoja de estilos CSS.
+    href contiene la URL del recurso a cargar.
+    Los dos primeros <link rel="preconnect"> establecen conexión anticipada
+    con los servidores de Google para acelerar la carga de las fuentes.
+  -->
+
+  <style>
+    /*
+      <style>
+      Contiene CSS (estilos) directamente dentro del HTML.
+      Todo lo que va aquí define colores, tamaños, fuentes,
+      animaciones y disposición visual de los elementos.
+    */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --ink: #1A1A2E;
+      --gold: #C9A84C;
+      --terracotta: #C45C3A;
+      --sage: #6B8F71;
+      --light: #FDFAF4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVEGACIÓN ── */
+    nav {
+      /*
+        <nav>
+        Elemento semántico que agrupa los enlaces de navegación principal.
+        Ayuda a lectores de pantalla a identificar el menú del sitio.
+      */
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(26, 26, 46, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      /*
+        .nav-links usa display:flex para alinear los <a> en fila horizontal.
+      */
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--ink) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+    }
+
+    /* ── BANNER / HERO ── */
+    .hero {
+      /*
+        .hero representa el banner principal con imagen de fondo.
+        min-height: 100vh hace que ocupe toda la altura de la pantalla.
+        background-image carga la imagen de fondo proporcionada.
+        background-size: cover la escala para cubrir todo el contenedor.
+      */
+      min-height: 100vh;
+      background-image: url("https://images.pexels.com/photos/7551752/pexels-photo-7551752.jpeg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      /*
+        Capa semi-transparente sobre la imagen de fondo para mejorar
+        la legibilidad del texto. Usa position:absolute para superponerse
+        sobre la imagen sin desplazar otros elementos.
+      */
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26, 26, 46, 0.82) 0%,
+        rgba(26, 26, 46, 0.4) 60%,
+        transparent 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 8rem 4rem 4rem;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      /*
+        <h1>
+        Encabezado de nivel 1: el título más importante de la página.
+        Solo debe haber un <h1> por página. Crucial para SEO y accesibilidad.
+      */
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      /*
+        <em>
+        Énfasis semántico. Aquí se usa para resaltar visualmente
+        parte del título con el color dorado.
+      */
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      /*
+        <p>
+        Párrafo de texto. Unidad básica de contenido textual en HTML.
+      */
+      color: rgba(255,255,255,0.82);
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    /* ── SECCIÓN PROMO ── */
+    .promo {
+      /*
+        <section>
+        Elemento semántico que agrupa contenido temáticamente relacionado.
+        Cada sección debe tener un encabezado descriptivo.
+      */
+      background: var(--ink);
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2.5rem;
+    }
+
+    .promo h2 {
+      /*
+        <h2>
+        Encabezado de nivel 2. Subtítulo de sección.
+        Los niveles de encabezado (h1–h6) crean jerarquía de contenido.
+      */
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--cream);
+    }
+
+    .promo h2 span { color: var(--gold); }
+
+    .promo p {
+      color: rgba(245, 240, 232, 0.65);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .promo-links {
+      /*
+        <div class="promo-links">
+        Contenedor genérico que agrupa los botones de llamada a la acción.
+        No tiene significado semántico propio (a diferencia de <nav> o <section>),
+        sirve únicamente para agrupar y estilizar elementos.
+      */
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 0.85rem 2.2rem;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #e0bc5c;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(201,168,76,0.6);
+      color: var(--cream);
+      padding: 0.85rem 2.2rem;
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      background: var(--cream);
+      padding: 5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--light);
+      border: 1px solid rgba(26,26,46,0.1);
+      padding: 2rem;
+      border-radius: 4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(26,26,46,0.1);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      /*
+        <h3>
+        Encabezado de nivel 3. Se usa dentro de tarjetas o subsecciones.
+        Mantiene la jerarquía visual y semántica del contenido.
+      */
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: rgba(26,26,46,0.65);
+      line-height: 1.6;
+    }
+
+    /* ── FORMULARIOS ── */
+    .forms-section {
+      background: var(--light);
+      padding: 5rem 4rem;
+    }
+
+    .forms-section > h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--ink);
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      /*
+        Tarjeta que contiene cada formulario.
+        border-radius da esquinas redondeadas.
+        box-shadow agrega profundidad visual con sombra.
+      */
+      background: #fff;
+      border: 1px solid rgba(26,26,46,0.08);
+      border-radius: 6px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(26,26,46,0.06);
+    }
+
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card .form-subtitle {
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      /*
+        <div class="form-group">
+        Agrupa una etiqueta <label> con su <input> correspondiente,
+        facilitando el estilizado y la accesibilidad del formulario.
+      */
+      margin-bottom: 1.3rem;
+    }
+
+    label {
+      /*
+        <label>
+        Etiqueta descriptiva de un campo de formulario.
+        El atributo "for" vincula el <label> con el <input> cuyo "id" coincide.
+        Al hacer clic en el label, el foco va al campo de entrada.
+        Es fundamental para la accesibilidad.
+      */
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      /*
+        <input>
+        Campo de entrada de datos del usuario.
+        type="text"     → texto libre
+        type="email"    → correo electrónico (valida formato)
+        type="password" → oculta los caracteres escritos
+        type="checkbox" → casilla de verificación
+        type="submit"   → botón que envía el formulario
+
+        <select>
+        Lista desplegable de opciones. Cada opción se define con <option>.
+      */
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid rgba(26,26,46,0.15);
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--light);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .check-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .check-group input[type="checkbox"] {
+      /*
+        <input type="checkbox">
+        Casilla de verificación. El usuario puede marcarla o desmarcarla.
+        Se usa para opciones opcionales como "Acepto los términos".
+      */
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .check-group label {
+      font-size: 0.82rem;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+      color: rgba(26,26,46,0.65);
+    }
+
+    .check-group a {
+      /*
+        <a>
+        Ancla (hipervínculo). Se usa para crear enlaces a otras páginas,
+        secciones de la misma página (usando href="#id") o recursos externos.
+        El atributo href define el destino del enlace.
+      */
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .btn-form {
+      /*
+        <button>
+        Botón interactivo. type="submit" envía los datos del formulario
+        al servidor. type="button" solo ejecuta JavaScript sin enviar.
+      */
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-form:hover {
+      background: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .form-divider {
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(26,26,46,0.4);
+      margin: 1.2rem 0;
+      position: relative;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: rgba(26,26,46,0.12);
+    }
+    .form-divider::before { left: 0; }
+    .form-divider::after  { right: 0; }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--terracotta);
+      text-decoration: none;
+      margin-top: -0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      /*
+        <footer>
+        Elemento semántico que representa el pie de página.
+        Típicamente contiene información de copyright, enlaces legales
+        y datos de contacto.
+      */
+      background: var(--ink);
+      color: rgba(245,240,232,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 7rem 1.5rem 3rem; }
+      .promo { padding: 4rem 1.5rem; }
+      .forms-section { padding: 4rem 1.5rem; }
+      .features { padding: 4rem 1.5rem; }
+      .forms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<!--
+  <body>
+  Contiene todo el contenido VISIBLE de la página: texto, imágenes,
+  formularios, botones, tablas, etc.
+-->
+
+  <!-- ───────────────────────── NAVEGACIÓN ───────────────────────── -->
+  <nav>
+    <!--
+      <nav>
+      Barra de navegación fija (position:fixed) que permanece visible
+      al hacer scroll. Contiene el logo y los enlaces principales.
+    -->
+    <a href="#" class="logo">LinguaFlow</a>
+    <!--
+      <a href="#">
+      Enlace al inicio de la página (#).
+      Aquí funciona como logo clickeable.
+    -->
+
+    <ul class="nav-links">
+      <!--
+        <ul>
+        Lista no ordenada (Unordered List). Se usa para agrupar elementos
+        de lista sin un orden específico. Cada elemento es un <li>.
+        <li> = List Item, cada ítem de la lista.
+      -->
+      <li><a href="#promo">Comunidad</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#registro">Registro</a></li>
+      <li><a href="#login" class="nav-cta">Iniciar sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ───────────────────────── BANNER HERO ───────────────────────── -->
+  <section id="inicio" class="hero">
+    <!--
+      <section id="inicio">
+      Sección del banner principal (hero). El atributo id="inicio"
+      permite que otros enlaces apunten a este punto exacto con href="#inicio".
+      La imagen de fondo se aplica mediante CSS en background-image.
+    -->
+    <div class="hero-overlay"></div>
+    <!--
+      <div>
+      Contenedor genérico de bloque. Sin significado semántico propio.
+      Aquí crea la capa oscura semi-transparente sobre la imagen de fondo.
+    -->
+    <div class="hero-content">
+      <span class="hero-label">Comunidad global · +40 idiomas</span>
+      <!--
+        <span>
+        Contenedor genérico INLINE (en línea). A diferencia de <div>,
+        no genera salto de línea. Se usa para estilizar fragmentos
+        de texto dentro de un párrafo o para etiquetas pequeñas.
+      -->
+      <h1>Aprende idiomas<br><em>con personas reales</em></h1>
+      <!--
+        <br>
+        Salto de línea forzado. Rompe la línea dentro de un párrafo o título
+        sin crear un nuevo elemento de bloque.
+      -->
+      <p>Conecta con hablantes nativos, practica en sesiones en vivo y avanza a tu propio ritmo dentro de una comunidad que te impulsa cada día.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#registro" class="btn-primary">Empieza gratis</a>
+        <a href="#promo" class="btn-outline">Conoce la comunidad</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SECCIÓN PROMO ───────────────────────── -->
+  <section id="promo" class="promo">
+    <!--
+      Sección promocional con llamadas a la acción principales.
+      Los enlaces dirigen al usuario a las secciones de planes y sesiones.
+    -->
+    <h2>¿Listo para dar el <span>siguiente paso</span>?</h2>
+    <p>Elige el camino que mejor se adapte a tus metas. Tenemos planes para todos los niveles y horarios flexibles para que el idioma encaje en tu vida.</p>
+
+    <div class="promo-links">
+      <a href="#planes" class="btn-primary">
+        📋 Conoce nuestros planes
+        <!--
+          El texto dentro de <a> es el contenido clickeable del enlace.
+          href="#planes" dirige al elemento con id="planes" en la página.
+        -->
+      </a>
+      <a href="#sesion" class="btn-outline">
+        🎙️ Toma una sesión de práctica
+      </a>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CARACTERÍSTICAS ───────────────────────── -->
+  <div class="features" id="planes">
+    <!--
+      <div id="planes">
+      Contenedor que actúa como destino del enlace "Conoce nuestros planes".
+      Muestra tarjetas con las propuestas de valor de la plataforma.
+    -->
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Comunidad Global</h3>
+      <p>Más de 80,000 aprendices en 120 países. Practica con hablantes nativos en tiempo real.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Plan Personalizado</h3>
+      <p>Evaluación de nivel inicial y ruta de aprendizaje adaptada a tus objetivos y disponibilidad.</p>
+    </div>
+    <div class="feature-card" id="sesion">
+      <!--
+        id="sesion" es el destino del enlace "Toma una sesión de práctica"
+        del menú promo. Los ids deben ser únicos en toda la página.
+      -->
+      <div class="feature-icon">🎙️</div>
+      <h3>Sesiones en Vivo</h3>
+      <p>Conversaciones guiadas con tutores certificados. Reserva tu sesión de práctica gratuita hoy.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Progreso Visible</h3>
+      <p>Dashboard con métricas semanales, racha de práctica y certificaciones por nivel.</p>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── FORMULARIOS ───────────────────────── -->
+  <section class="forms-section">
+    <h2>Únete a la comunidad</h2>
+
+    <div class="forms-grid">
+
+      <!-- ── FORMULARIO DE REGISTRO ── -->
+      <div class="form-card" id="registro">
+        <h3>Crear cuenta</h3>
+        <p class="form-subtitle">Es gratis para siempre. Sin tarjeta de crédito.</p>
+
+        <form action="#" method="POST">
+          <!--
+            <form>
+            Elemento que agrupa todos los campos de entrada de un formulario.
+            action="#"      → URL a la que se envían los datos (aquí es ficticia).
+            method="POST"   → Método HTTP: POST envía datos de forma segura en el
+                              cuerpo de la petición (ideal para contraseñas).
+                              GET los envía visibles en la URL.
+          -->
+
+          <div class="form-group">
+            <label for="reg-nombre">Nombre completo</label>
+            <!--
+              for="reg-nombre" vincula este label con el input id="reg-nombre".
+            -->
+            <input
+              type="text"
+              id="reg-nombre"
+              name="nombre"
+              placeholder="Ana García"
+              required
+              autocomplete="name"
+            >
+            <!--
+              type="text"       → campo de texto libre
+              id="reg-nombre"   → identificador único, vinculado al <label>
+              name="nombre"     → nombre del campo que se envía al servidor
+              placeholder       → texto de ejemplo que desaparece al escribir
+              required          → el campo es obligatorio; el navegador valida
+              autocomplete      → sugiere valores guardados en el navegador
+            -->
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              placeholder="ana@correo.com"
+              required
+              autocomplete="email"
+            >
+            <!--
+              type="email" → valida automáticamente el formato de correo
+                             (debe contener @ y un dominio válido).
+            -->
+          </div>
+
+          <div class="form-group">
+            <label for="reg-idioma">Idioma que quieres aprender</label>
+            <select id="reg-idioma" name="idioma" required>
+              <!--
+                <select>
+                Lista desplegable. El usuario elige una de las opciones.
+                Cada opción se define con <option>.
+                value="" en el primer option es una opción "vacía" de guía.
+              -->
+              <option value="" disabled selected>Selecciona un idioma</option>
+              <!--
+                disabled → no puede seleccionarse como valor final
+                selected → aparece seleccionada por defecto (texto guía)
+              -->
+              <option value="ingles">Inglés</option>
+              <option value="frances">Francés</option>
+              <option value="aleman">Alemán</option>
+              <option value="italiano">Italiano</option>
+              <option value="mandarin">Mandarín</option>
+              <option value="japones">Japonés</option>
+              <option value="portugues">Portugués</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              placeholder="Mínimo 8 caracteres"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            >
+            <!--
+              type="password"     → oculta los caracteres con puntos o asteriscos
+              minlength="8"       → validación: mínimo 8 caracteres
+              autocomplete="new-password" → indica que es una contraseña nueva
+            -->
+          </div>
+
+          <div class="check-group">
+            <input type="checkbox" id="reg-terminos" name="terminos" required>
+            <!--
+              type="checkbox"
+              Casilla de verificación. Envía su valor al servidor solo
+              cuando está marcada. required obliga al usuario a marcarla.
+            -->
+            <label for="reg-terminos">
+              Acepto los <a href="#">Términos de uso</a> y la <a href="#">Política de privacidad</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-form">Crear mi cuenta gratis</button>
+          <!--
+            <button type="submit">
+            Botón que envía todos los datos del <form> al servidor.
+            type="submit" es el comportamiento por defecto de los botones
+            dentro de un formulario.
+          -->
+
+          <div class="form-divider">o</div>
+
+          <p style="text-align:center;font-size:0.85rem;color:rgba(26,26,46,0.55);">
+            ¿Ya tienes cuenta? <a href="#login" style="color:var(--terracotta);text-decoration:none;">Inicia sesión aquí</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- ── FORMULARIO DE LOGIN ── -->
+      <div class="form-card" id="login">
+        <h3>Iniciar sesión</h3>
+        <p class="form-subtitle">Bienvenido de nuevo a tu comunidad.</p>
+
+        <form action="#" method="POST">
+
+          <div class="form-group">
+            <label for="log-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="log-email"
+              name="email"
+              placeholder="ana@correo.com"
+              required
+              autocomplete="username"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="log-password">Contraseña</label>
+            <input
+              type="password"
+              id="log-password"
+              name="password"
+              placeholder="Tu contraseña"
+              required
+              autocomplete="current-password"
+            >
+            <!--
+              autocomplete="current-password" → le indica al gestor de
+              contraseñas del navegador que autoomplete la contraseña guardada.
+            -->
+          </div>
+
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          <!--
+            <a> como enlace de recuperación de contraseña.
+            Está fuera del <form-group> para alinearlo a la derecha
+            mediante CSS.
+          -->
+
+          <div class="check-group">
+            <input type="checkbox" id="log-remember" name="remember">
+            <label for="log-remember">Recordar mi sesión en este dispositivo</label>
+          </div>
+
+          <button type="submit" class="btn-form">Entrar a mi cuenta</button>
+
+          <div class="form-divider">o</div>
+
+          <p style="text-align:center;font-size:0.85rem;color:rgba(26,26,46,0.55);">
+            ¿Eres nuevo aquí? <a href="#registro" style="color:var(--terracotta);text-decoration:none;">Crea tu cuenta gratis</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+    <!--  /forms-grid  -->
+  </section>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer>
+    <!--
+      <footer>
+      Pie de página semántico. Aquí se incluyen datos de copyright,
+      términos legales y créditos.
+    -->
+    <p>&copy; 2025 <span>LinguaFlow</span> · Aprende sin límites · Todos los derechos reservados</p>
+    <!--
+      &copy; → entidad HTML para el símbolo © (copyright).
+      Las entidades HTML permiten insertar caracteres especiales
+      que no se pueden escribir directamente en el código.
+    -->
+  </footer>
+
+</body>
+</html>
